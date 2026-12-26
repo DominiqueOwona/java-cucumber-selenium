@@ -31,7 +31,7 @@ szenarien:
 soapui:
   stage: test
   before_script:
-    - command -v unzip || (apt-get update -qq && apt-get install -y -qq unzip)
+    - apt-get update -qq && apt-get install -y -qq curl unzip   # fehlen je nach Image
   script:
     - ./mvnw -q compile
     - soapui/laden.sh .soapui
@@ -55,7 +55,7 @@ gegenprobe:
 gegenprobe-soapui:
   stage: gegenprobe
   before_script:
-    - command -v unzip || (apt-get update -qq && apt-get install -y -qq unzip)
+    - apt-get update -qq && apt-get install -y -qq curl unzip   # fehlen je nach Image
   script:
     - ./mvnw -q compile
     - soapui/laden.sh .soapui
