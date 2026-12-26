@@ -1,0 +1,8 @@
+target/
+.idea/
+*.iml
+.vscode/
+soapui/berichte/
+GUIDE_explication.md
+.soapui/
+.m2/

@@ -1,0 +1,71 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  szenarien:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Alle Szenarien (Chrome)
+            bericht: chrome
+            argumente: -Dbrowser=chrome
+          - name: Selenium-Szenarien (Firefox)
+            bericht: firefox
+            argumente: -Dbrowser=firefox -Dtags=@selenium
+          - name: Gegenprobe
+            bericht: gegenprobe
+            argumente: -Pgegenprobe
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - run: ./mvnw -B -ntp test ${{ matrix.argumente }}
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: bericht-${{ matrix.bericht }}
+          path: |
+            target/berichte/
+            target/surefire-reports/
+          if-no-files-found: ignore
+
+  soapui:
+    name: SoapUI
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SOAPUI_HOME: ${{ github.workspace }}/.soapui/SoapUI-5.10.1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - uses: actions/cache@v6
+        with:
+          path: .soapui
+          key: soapui-5.10.1
+      - run: ./mvnw -B -ntp -q compile
+      - run: soapui/laden.sh .soapui
+      - run: soapui/ausfuehren.sh
+      - run: soapui/gegenprobe.sh
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: bericht-soapui
+          path: soapui/berichte/

@@ -1,0 +1,62 @@
+# Dieselben Prüfungen wie in GitHub Actions, hier als GitLab-Pipeline.
+stages:
+  - test
+  - gegenprobe
+
+default:
+  # Enthält JDK, Chromium für Playwright und die Systembibliotheken für Browser.
+  # Chrome für Selenium lädt der Selenium Manager beim ersten Start.
+  image: mcr.microsoft.com/playwright/java:v1.66.1-noble
+  cache:
+    key: maven-soapui
+    paths:
+      - .m2/repository/
+      - .soapui/
+
+variables:
+  MAVEN_ARGS: "-B -ntp -Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+  SOAPUI_HOME: "$CI_PROJECT_DIR/.soapui/SoapUI-5.10.1"
+
+szenarien:
+  stage: test
+  script:
+    - ./mvnw test -DplaywrightKanal=chromium
+  artifacts:
+    when: always
+    paths:
+      - target/berichte/
+    reports:
+      junit: target/berichte/szenarien.xml
+
+soapui:
+  stage: test
+  before_script:
+    - command -v unzip || (apt-get update -qq && apt-get install -y -qq unzip)
+  script:
+    - ./mvnw -q compile
+    - soapui/laden.sh .soapui
+    - soapui/ausfuehren.sh
+  artifacts:
+    when: always
+    paths:
+      - soapui/berichte/
+    reports:
+      junit: soapui/berichte/**/TEST-*.xml
+
+gegenprobe:
+  stage: gegenprobe
+  script:
+    - ./mvnw test -Pgegenprobe -DplaywrightKanal=chromium
+  artifacts:
+    when: always
+    paths:
+      - target/surefire-reports/
+
+gegenprobe-soapui:
+  stage: gegenprobe
+  before_script:
+    - command -v unzip || (apt-get update -qq && apt-get install -y -qq unzip)
+  script:
+    - ./mvnw -q compile
+    - soapui/laden.sh .soapui
+    - soapui/gegenprobe.sh

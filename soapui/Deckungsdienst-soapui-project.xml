@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="00000000-0000-4000-8000-000000000046" activeEnvironment="Default" name="Deckungsdienst" resourceRoot="" soapui-version="5.10.1" xmlns:con="http://eviware.com/soapui/config">
+  <con:settings/>
+  <con:interface xsi:type="con:WsdlInterface" id="00000000-0000-4000-8000-000000000047" wsaVersion="NONE" name="DeckungSoap" type="wsdl" bindingName="{http://owona.ch/deckung/v1}DeckungSoap" soapVersion="1_1" anonymous="optional" definition="http://127.0.0.1:8085/ws/deckung?wsdl" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <con:settings/>
+    <con:definitionCache type="TEXT" rootPart="http://127.0.0.1:8085/ws/deckung?wsdl">
+      <con:part><con:url>http://127.0.0.1:8085/ws/deckung?wsdl</con:url><con:content><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="Deckungsdienst"
+                  xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                  xmlns:d="http://owona.ch/deckung/v1"
+                  targetNamespace="http://owona.ch/deckung/v1">
+  <wsdl:types>
+    <xs:schema>
+      <xs:import namespace="http://owona.ch/deckung/v1" schemaLocation="http://127.0.0.1:8085/ws/deckung/deckung.xsd"/>
+    </xs:schema>
+  </wsdl:types>
+  <wsdl:message name="Anfrage"><wsdl:part name="body" element="d:deckungPruefenAnfrage"/></wsdl:message>
+  <wsdl:message name="Antwort"><wsdl:part name="body" element="d:deckungPruefenAntwort"/></wsdl:message>
+  <wsdl:message name="Fehler"><wsdl:part name="fehler" element="d:deckungFehler"/></wsdl:message>
+  <wsdl:portType name="Deckung">
+    <wsdl:operation name="deckungPruefen">
+      <wsdl:input message="d:Anfrage"/>
+      <wsdl:output message="d:Antwort"/>
+      <wsdl:fault name="deckungFehler" message="d:Fehler"/>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="DeckungSoap" type="d:Deckung">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="deckungPruefen">
+      <soap:operation soapAction="http://owona.ch/deckung/v1/deckungPruefen"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="deckungFehler"><soap:fault name="deckungFehler" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Deckungsdienst">
+    <wsdl:port name="DeckungPort" binding="d:DeckungSoap">
+      <soap:address location="http://127.0.0.1:8085/ws/deckung"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
+]]></con:content><con:type>http://schemas.xmlsoap.org/wsdl/</con:type></con:part>
+      <con:part><con:url>http://127.0.0.1:8085/ws/deckung/deckung.xsd</con:url><con:content><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:d="http://owona.ch/deckung/v1"
+           targetNamespace="http://owona.ch/deckung/v1"
+           elementFormDefault="qualified">
+
+  <xs:simpleType name="Kartennummer">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="80756[0-9]{15}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Status">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="AKTIV"/>
+      <xs:enumeration value="ABGELAUFEN"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="deckungPruefenAnfrage">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="kartennummer" type="d:Kartennummer"/>
+        <xs:element name="stichtag" type="xs:date"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="deckungPruefenAntwort">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="kartennummer" type="d:Kartennummer"/>
+        <xs:element name="status" type="d:Status"/>
+        <xs:element name="versicherer" type="xs:string"/>
+        <xs:element name="gueltigBis" type="xs:date"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="deckungFehler">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="code" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
+]]></con:content><con:type>http://www.w3.org/2001/XMLSchema</con:type></con:part>
+    </con:definitionCache>
+    <con:endpoints><con:endpoint>http://127.0.0.1:8085/ws/deckung</con:endpoint></con:endpoints>
+    <con:operation id="00000000-0000-4000-8000-000000000048" isOneWay="false" action="http://owona.ch/deckung/v1/deckungPruefen" name="deckungPruefen" bindingOperationName="deckungPruefen" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+    </con:operation>
+  </con:interface>
+  <con:testSuite id="00000000-0000-4000-8000-000000000049" name="Deckungspruefung"><con:settings/><con:runType>SEQUENTIAL</con:runType>
+    <con:testCase id="00000000-0000-4000-8000-000000000028" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="REQ-10 Tag vor Ablauf" searchProperties="true">
+      <con:settings/>
+      <con:testStep type="request" name="Deckung abfragen" id="00000000-0000-4000-8000-000000000029">
+        <con:settings/>
+        <con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+          <con:interface>DeckungSoap</con:interface>
+          <con:operation>deckungPruefen</con:operation>
+          <con:request name="Deckung abfragen" id="00000000-0000-4000-8000-000000000030">
+            <con:settings/>
+            <con:encoding>UTF-8</con:encoding>
+            <con:endpoint>${#Project#adresse}/ws/deckung</con:endpoint>
+            <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:d="http://owona.ch/deckung/v1">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <d:deckungPruefenAnfrage>
+      <d:kartennummer>80756000010000000003</d:kartennummer>
+      <d:stichtag>2026-12-30</d:stichtag>
+    </d:deckungPruefenAnfrage>
+  </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            <con:assertion type="Valid HTTP Status Codes" name="HTTP-Status 200" id="00000000-0000-4000-8000-000000000001"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="SOAP Response" name="Antwort ist SOAP" id="00000000-0000-4000-8000-000000000002"><con:configuration/></con:assertion><con:assertion type="SOAP Fault Assertion" name="Kein SOAP-Fehler" id="00000000-0000-4000-8000-000000000003"><con:configuration/></con:assertion><con:assertion type="Schema Compliance" name="Antwort entspricht dem Schema" id="00000000-0000-4000-8000-000000000004"><con:configuration/></con:assertion><con:assertion type="XPath Match" name="Status AKTIV" id="00000000-0000-4000-8000-000000000005"><con:configuration><path>declare namespace d='http://owona.ch/deckung/v1';
+//d:status/text()</path><content>AKTIV</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion>
+          </con:request>
+        </con:config>
+      </con:testStep>
+      <con:properties/>
+    </con:testCase>
+    <con:testCase id="00000000-0000-4000-8000-000000000031" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="REQ-10 Letzter Gültigkeitstag" searchProperties="true">
+      <con:settings/>
+      <con:testStep type="request" name="Deckung abfragen" id="00000000-0000-4000-8000-000000000032">
+        <con:settings/>
+        <con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+          <con:interface>DeckungSoap</con:interface>
+          <con:operation>deckungPruefen</con:operation>
+          <con:request name="Deckung abfragen" id="00000000-0000-4000-8000-000000000033">
+            <con:settings/>
+            <con:encoding>UTF-8</con:encoding>
+            <con:endpoint>${#Project#adresse}/ws/deckung</con:endpoint>
+            <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:d="http://owona.ch/deckung/v1">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <d:deckungPruefenAnfrage>
+      <d:kartennummer>80756000010000000003</d:kartennummer>
+      <d:stichtag>2026-12-31</d:stichtag>
+    </d:deckungPruefenAnfrage>
+  </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            <con:assertion type="Valid HTTP Status Codes" name="HTTP-Status 200" id="00000000-0000-4000-8000-000000000006"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="SOAP Response" name="Antwort ist SOAP" id="00000000-0000-4000-8000-000000000007"><con:configuration/></con:assertion><con:assertion type="SOAP Fault Assertion" name="Kein SOAP-Fehler" id="00000000-0000-4000-8000-000000000008"><con:configuration/></con:assertion><con:assertion type="Schema Compliance" name="Antwort entspricht dem Schema" id="00000000-0000-4000-8000-000000000009"><con:configuration/></con:assertion><con:assertion type="XPath Match" name="Status AKTIV" id="00000000-0000-4000-8000-000000000010"><con:configuration><path>declare namespace d='http://owona.ch/deckung/v1';
+//d:status/text()</path><content>AKTIV</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion>
+          </con:request>
+        </con:config>
+      </con:testStep>
+      <con:properties/>
+    </con:testCase>
+    <con:testCase id="00000000-0000-4000-8000-000000000034" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="REQ-10 Tag nach Ablauf" searchProperties="true">
+      <con:settings/>
+      <con:testStep type="request" name="Deckung abfragen" id="00000000-0000-4000-8000-000000000035">
+        <con:settings/>
+        <con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+          <con:interface>DeckungSoap</con:interface>
+          <con:operation>deckungPruefen</con:operation>
+          <con:request name="Deckung abfragen" id="00000000-0000-4000-8000-000000000036">
+            <con:settings/>
+            <con:encoding>UTF-8</con:encoding>
+            <con:endpoint>${#Project#adresse}/ws/deckung</con:endpoint>
+            <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:d="http://owona.ch/deckung/v1">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <d:deckungPruefenAnfrage>
+      <d:kartennummer>80756000010000000003</d:kartennummer>
+      <d:stichtag>2027-01-01</d:stichtag>
+    </d:deckungPruefenAnfrage>
+  </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            <con:assertion type="Valid HTTP Status Codes" name="HTTP-Status 200" id="00000000-0000-4000-8000-000000000011"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="SOAP Response" name="Antwort ist SOAP" id="00000000-0000-4000-8000-000000000012"><con:configuration/></con:assertion><con:assertion type="SOAP Fault Assertion" name="Kein SOAP-Fehler" id="00000000-0000-4000-8000-000000000013"><con:configuration/></con:assertion><con:assertion type="Schema Compliance" name="Antwort entspricht dem Schema" id="00000000-0000-4000-8000-000000000014"><con:configuration/></con:assertion><con:assertion type="XPath Match" name="Status ABGELAUFEN" id="00000000-0000-4000-8000-000000000015"><con:configuration><path>declare namespace d='http://owona.ch/deckung/v1';
+//d:status/text()</path><content>ABGELAUFEN</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion>
+          </con:request>
+        </con:config>
+      </con:testStep>
+      <con:properties/>
+    </con:testCase>
+    <con:testCase id="00000000-0000-4000-8000-000000000037" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="REQ-11 Unbekannte Karte" searchProperties="true">
+      <con:settings/>
+      <con:testStep type="request" name="Deckung abfragen" id="00000000-0000-4000-8000-000000000038">
+        <con:settings/>
+        <con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+          <con:interface>DeckungSoap</con:interface>
+          <con:operation>deckungPruefen</con:operation>
+          <con:request name="Deckung abfragen" id="00000000-0000-4000-8000-000000000039">
+            <con:settings/>
+            <con:encoding>UTF-8</con:encoding>
+            <con:endpoint>${#Project#adresse}/ws/deckung</con:endpoint>
+            <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:d="http://owona.ch/deckung/v1">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <d:deckungPruefenAnfrage>
+      <d:kartennummer>80756000010000000777</d:kartennummer>
+      <d:stichtag>2026-12-31</d:stichtag>
+    </d:deckungPruefenAnfrage>
+  </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            <con:assertion type="Valid HTTP Status Codes" name="HTTP-Status 500" id="00000000-0000-4000-8000-000000000016"><con:configuration><codes>500</codes></con:configuration></con:assertion><con:assertion type="Not SOAP Fault Assertion" name="SOAP-Fehler erwartet" id="00000000-0000-4000-8000-000000000017"><con:configuration/></con:assertion><con:assertion type="XPath Match" name="Code KARTE_UNBEKANNT" id="00000000-0000-4000-8000-000000000018"><con:configuration><path>declare namespace d='http://owona.ch/deckung/v1';
+//d:code/text()</path><content>KARTE_UNBEKANNT</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion>
+          </con:request>
+        </con:config>
+      </con:testStep>
+      <con:properties/>
+    </con:testCase>
+    <con:testCase id="00000000-0000-4000-8000-000000000040" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="REQ-12 Schema und Umlaute" searchProperties="true">
+      <con:settings/>
+      <con:testStep type="request" name="Deckung abfragen" id="00000000-0000-4000-8000-000000000041">
+        <con:settings/>
+        <con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+          <con:interface>DeckungSoap</con:interface>
+          <con:operation>deckungPruefen</con:operation>
+          <con:request name="Deckung abfragen" id="00000000-0000-4000-8000-000000000042">
+            <con:settings/>
+            <con:encoding>UTF-8</con:encoding>
+            <con:endpoint>${#Project#adresse}/ws/deckung</con:endpoint>
+            <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:d="http://owona.ch/deckung/v1">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <d:deckungPruefenAnfrage>
+      <d:kartennummer>80756000010000000001</d:kartennummer>
+      <d:stichtag>2026-12-31</d:stichtag>
+    </d:deckungPruefenAnfrage>
+  </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            <con:assertion type="Valid HTTP Status Codes" name="HTTP-Status 200" id="00000000-0000-4000-8000-000000000019"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="SOAP Response" name="Antwort ist SOAP" id="00000000-0000-4000-8000-000000000020"><con:configuration/></con:assertion><con:assertion type="SOAP Fault Assertion" name="Kein SOAP-Fehler" id="00000000-0000-4000-8000-000000000021"><con:configuration/></con:assertion><con:assertion type="Schema Compliance" name="Antwort entspricht dem Schema" id="00000000-0000-4000-8000-000000000022"><con:configuration/></con:assertion><con:assertion type="XPath Match" name="Status AKTIV" id="00000000-0000-4000-8000-000000000023"><con:configuration><path>declare namespace d='http://owona.ch/deckung/v1';
+//d:status/text()</path><content>AKTIV</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:assertion type="XPath Match" name="Versicherer mit Umlaut" id="00000000-0000-4000-8000-000000000024"><con:configuration><path>declare namespace d='http://owona.ch/deckung/v1';
+//d:versicherer/text()</path><content>Zürisana Krankenkasse</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion>
+          </con:request>
+        </con:config>
+      </con:testStep>
+      <con:properties/>
+    </con:testCase>
+    <con:testCase id="00000000-0000-4000-8000-000000000043" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="REQ-13 Datum im falschen Format" searchProperties="true">
+      <con:settings/>
+      <con:testStep type="request" name="Deckung abfragen" id="00000000-0000-4000-8000-000000000044">
+        <con:settings/>
+        <con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+          <con:interface>DeckungSoap</con:interface>
+          <con:operation>deckungPruefen</con:operation>
+          <con:request name="Deckung abfragen" id="00000000-0000-4000-8000-000000000045">
+            <con:settings/>
+            <con:encoding>UTF-8</con:encoding>
+            <con:endpoint>${#Project#adresse}/ws/deckung</con:endpoint>
+            <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:d="http://owona.ch/deckung/v1">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <d:deckungPruefenAnfrage>
+      <d:kartennummer>80756000010000000001</d:kartennummer>
+      <d:stichtag>31.12.2026</d:stichtag>
+    </d:deckungPruefenAnfrage>
+  </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+            <con:assertion type="Valid HTTP Status Codes" name="HTTP-Status 500" id="00000000-0000-4000-8000-000000000025"><con:configuration><codes>500</codes></con:configuration></con:assertion><con:assertion type="Not SOAP Fault Assertion" name="SOAP-Fehler erwartet" id="00000000-0000-4000-8000-000000000026"><con:configuration/></con:assertion><con:assertion type="XPath Match" name="Code UNGUELTIGE_ANFRAGE" id="00000000-0000-4000-8000-000000000027"><con:configuration><path>declare namespace d='http://owona.ch/deckung/v1';
+//d:code/text()</path><content>UNGUELTIGE_ANFRAGE</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion>
+          </con:request>
+        </con:config>
+      </con:testStep>
+      <con:properties/>
+    </con:testCase>
+    <con:properties/>
+  </con:testSuite>
+  <con:properties><con:property><con:name>adresse</con:name><con:value>http://127.0.0.1:8085</con:value></con:property></con:properties>
+  <con:wssContainer/>
+</con:soapui-project>

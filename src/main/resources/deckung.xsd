@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:d="http://owona.ch/deckung/v1"
+           targetNamespace="http://owona.ch/deckung/v1"
+           elementFormDefault="qualified">
+
+  <xs:simpleType name="Kartennummer">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="80756[0-9]{15}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Status">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="AKTIV"/>
+      <xs:enumeration value="ABGELAUFEN"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="deckungPruefenAnfrage">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="kartennummer" type="d:Kartennummer"/>
+        <xs:element name="stichtag" type="xs:date"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="deckungPruefenAntwort">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="kartennummer" type="d:Kartennummer"/>
+        <xs:element name="status" type="d:Status"/>
+        <xs:element name="versicherer" type="xs:string"/>
+        <xs:element name="gueltigBis" type="xs:date"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="deckungFehler">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="code" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

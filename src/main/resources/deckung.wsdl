@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="Deckungsdienst"
+                  xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                  xmlns:d="http://owona.ch/deckung/v1"
+                  targetNamespace="http://owona.ch/deckung/v1">
+  <wsdl:types>
+    <xs:schema>
+      <xs:import namespace="http://owona.ch/deckung/v1" schemaLocation="@ADRESSE@/deckung.xsd"/>
+    </xs:schema>
+  </wsdl:types>
+  <wsdl:message name="Anfrage"><wsdl:part name="body" element="d:deckungPruefenAnfrage"/></wsdl:message>
+  <wsdl:message name="Antwort"><wsdl:part name="body" element="d:deckungPruefenAntwort"/></wsdl:message>
+  <wsdl:message name="Fehler"><wsdl:part name="fehler" element="d:deckungFehler"/></wsdl:message>
+  <wsdl:portType name="Deckung">
+    <wsdl:operation name="deckungPruefen">
+      <wsdl:input message="d:Anfrage"/>
+      <wsdl:output message="d:Antwort"/>
+      <wsdl:fault name="deckungFehler" message="d:Fehler"/>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="DeckungSoap" type="d:Deckung">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="deckungPruefen">
+      <soap:operation soapAction="http://owona.ch/deckung/v1/deckungPruefen"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="deckungFehler"><soap:fault name="deckungFehler" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Deckungsdienst">
+    <wsdl:port name="DeckungPort" binding="d:DeckungSoap">
+      <soap:address location="@ADRESSE@"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
